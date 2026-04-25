@@ -99,15 +99,17 @@ jobs:
 
       - name: Vérification du style de code (PHP CS Fixer)
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.php
+        env:
+          PHP_CS_FIXER_IGNORE_ENV: 1
 
       - name: Analyse statique (PHPStan)
-        run: vendor/bin/phpstan analyse --memory-limit=512M
+        run: vendor/bin/phpstan analyse --memory-limit=512M --no-progress
 
       - name: Préparation de l'environnement de test
         run: |
           cp .env.testing .env
           php artisan key:generate
-          php artisan migrate --force --env=testing
+          php artisan migrate --force
         env:
           DB_HOST: 127.0.0.1
           DB_PORT: 3306

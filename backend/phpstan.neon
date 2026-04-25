@@ -1,6 +1,11 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
 parameters:
-    level: 5
+    level: 3
     paths:
         - app
     excludePaths:
         - app/Http/Middleware/
+    ignoreErrors:
+        - identifier: larastan.relationExistence

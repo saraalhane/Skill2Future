@@ -35,7 +35,7 @@ function renderLoginPage() {
 }
 
 describe('LoginPage', () => {
-  beforeEach(() => vi.clearAllMocks())
+  beforeEach(() => { vi.clearAllMocks() })
 
   it('affiche le formulaire de connexion', () => {
     renderLoginPage()
