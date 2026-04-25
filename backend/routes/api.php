@@ -32,6 +32,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Modules
     Route::apiResource('modules', ModuleController::class);
     Route::post('/modules/{module}/enroll', [ModuleController::class, 'enroll']);
+    Route::get('/my-modules', [ModuleController::class, 'myModules']);
 
     // Quiz
     Route::apiResource('quizzes', QuizController::class);

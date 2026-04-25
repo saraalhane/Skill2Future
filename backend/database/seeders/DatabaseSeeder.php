@@ -29,5 +29,8 @@ class DatabaseSeeder extends Seeder
 
         // Apprenants de test
         User::factory(10)->create();
+
+        // Modules
+        $this->call(ModuleSeeder::class);
     }
 }
