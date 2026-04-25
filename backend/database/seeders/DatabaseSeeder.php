@@ -5,21 +5,29 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Administrateur
+        User::factory()->admin()->create([
+            'name'     => 'Admin Skill2Future',
+            'email'    => 'admin@skill2future.com',
+            'password' => Hash::make('Admin@12345'),
         ]);
+
+        // Formateur
+        User::factory()->instructor()->create([
+            'name'     => 'Formateur Demo',
+            'email'    => 'formateur@skill2future.com',
+            'password' => Hash::make('Formateur@12345'),
+        ]);
+
+        // Apprenants de test
+        User::factory(10)->create();
     }
 }
